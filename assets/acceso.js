@@ -1,0 +1,2 @@
+/* Sinodal — acceso al examen por la lista del grupo. No contiene matrículas: solo los primeros 16 bits de un SHA-256 con sal de cada una. */
+window.EXAMEN_ACCESO = {"v":1,"sal":"24976fd32a19c86c","hex":4,"h":["087b","091b","0995","1765","19e6","1b38","1b87","1ceb","1e0f","2a08","408e","41c0","45e5","4e5a","4ec2","586e","7997","7a60","85ac","8919","948d","aedc","b8e8","bfe1","c522","c99c","ca57","d516","dff0","e289","e524","efa5","f851","f9d7"]};
