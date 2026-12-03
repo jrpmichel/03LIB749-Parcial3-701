@@ -49,12 +49,13 @@ window.EXAMEN_BANCO = {
    "aW5zdHJ1Y2Npw7NuIGRlIGZvcm1hdG8gb2JsaWdhdG9yaWE="
   ],
   "sesionAleatoria": true,
-  "alSalir": "registrar",
-  "salidasPermitidas": 3,
+  "alSalir": "cerrar",
+  "salidasPermitidas": 5,
   "segundosFueraPermitidos": 300,
   "pantallaCompleta": true,
   "accesoLista": true,
   "ordenAleatorio": true,
+  "unoPorVez": true,
   "composicion": [
    {
     "tipo": "teorico",
