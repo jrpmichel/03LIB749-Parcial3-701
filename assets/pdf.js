@@ -1118,8 +1118,29 @@ window.EXAMEN_PDF = (function () {
     registroIntegridad(doc, ctx);
     doc.piePaginas(ctx);
 
+    // 0.6.4 · Buzón de entregas: el PDF se genera UNA vez y esos mismos bytes se envían y se descargan (dos
+    // llamadas a jsPDF no dan bytes idénticos). Sin ctx.alGenerar, como siempre.
+    if (typeof ctx.alGenerar === 'function') {
+      var bytes = doc.d.output('arraybuffer');
+      try { ctx.alGenerar(bytes); } catch (err) { /* un fallo del envío no impide la descarga */ }
+      descargaBytes(bytes, ctx.archivo);
+      return ctx.archivo;
+    }
     doc.d.save(ctx.archivo);
     return ctx.archivo;
+  }
+
+  function descargaBytes(bytes, nombre) {
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) { window.navigator.msSaveOrOpenBlob(blob, nombre); return; }
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 40000);
   }
 
   return { generar: generar, sanea: sanea };

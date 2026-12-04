@@ -19,6 +19,10 @@
   // Presentación (0.5.1). Sin los campos en banco.js, el examen se ve y se comporta como en la 0.5.0.
   var MEZCLA = B.meta.ordenAleatorio === true;   // orden propio de la matrícula y la sesión dentro de cada sección
   var UNO = B.meta.unoPorVez === true;           // un reactivo a la vez, solo hacia adelante
+  // Buzón de entregas (0.6.4): el PDF se envía solo. Sin el campo, el examen es el de la 0.6.3.
+  var BUZON = (B.meta.entregaBuzon === true && window.EXAMEN_BUZON && window.EXAMEN_BUZON.url &&
+               window.EXAMEN_BUZON.examen) ? window.EXAMEN_BUZON : null;
+  var SIN_BUZON = B.meta.entregaBuzon === true && !BUZON;   // la página no trae assets/buzon.js
   /* Listas con las que trabaja el examen (0.6). Sin composición son las del banco, como siempre. Con
      meta.composicion, al iniciar la sesión se reducen a la selección del alumno (aplicaSeleccion) y todo lo demás
      —tarjetas, progreso, pendientes, un reactivo a la vez, PDF— trabaja solo con ella. */
@@ -1504,9 +1508,12 @@
         '<p>Archivo: <b>' + escapa(estado.archivo) + '</b><br>Folio: <code>' + estado.folio + '</code>' +
         (estado.sesion ? ' · Clave de sesión: <code>' + estado.sesion + '</code>' : '') +
         ' · Duración: ' + hhmmss(estado.fin - estado.inicio) + '</p>' +
+        (BUZON ? '<p>' + bzInstruccion() + '</p><p class="estado-buzon"></p>' :
+        SIN_BUZON ? '<p>' + bzSinDireccion() + '</p>' :
         '<p>Suba este archivo, sin modificarlo ni renombrarlo, a la tarea de ' +
         escapa(B.meta.plataforma || 'la plataforma del curso') + ' «' + escapa(B.meta.evaluacion) + ' — ' +
-        escapa(B.meta.clave) + '». Si la descarga no comenzó, use el botón.</p>';
+        escapa(B.meta.clave) + '». Si la descarga no comenzó, use el botón.</p>');
+      if (BUZON) bzPinta();
       b.textContent = 'Descargar el PDF';
       salirPantallaCompleta();
     }
@@ -1747,6 +1754,7 @@
     arrancaReloj();
     if (terminado()) bloquear(); else mantenerPantalla();
     guarda();
+    if (BUZON) bzRefresca();                    // 0.6.4: una sesión terminada muestra el estado de su envío
     window.scrollTo(0, 0);
   }
 
@@ -1873,11 +1881,13 @@
   function descargarPDF() {
     pdfPendiente = false;
     try {
-      window.EXAMEN_PDF.generar({
+      var ctxPDF = {
         meta: B.meta, banco: bancoDelAlumno(), estado: estado, folio: estado.folio,
         archivo: estado.archivo, composicion: COMP, seleccionPropia: seleccionPropia(),
         util: { hhmmss: hhmmss, fechaLarga: fechaLarga, politica: textoPolitica }
-      });
+      };
+      if (BUZON) ctxPDF.alGenerar = bzNuevo;    // 0.6.4: los mismos bytes que se descargan van al buzón
+      window.EXAMEN_PDF.generar(ctxPDF);
     } catch (err) {
       pdfPendiente = false;
       if (veloVisible()) {
@@ -1898,11 +1908,17 @@
       'Folio de verificación: <code>' + estado.folio + '</code>' +
       (estado.sesion ? ' · Clave de sesión: <code>' + estado.sesion + '</code>' : '') +
       ' · Duración de la sesión: ' + hhmmss(estado.fin - estado.inicio) + '<br>' +
+      (BUZON ? bzInstruccion() :
+      SIN_BUZON ? bzSinDireccion() :
       'Suba este archivo, sin modificarlo ni renombrarlo, a la tarea de ' + escapa(B.meta.plataforma || 'la plataforma del curso') + ' ' +
       '«' + escapa(B.meta.evaluacion) + ' — ' + escapa(B.meta.clave) + '». ' +
+      '') +
       (POL.modo === 'cerrar' ? 'El examen quedó cerrado: ya no se pueden modificar las respuestas.'
+        : BUZON ? bzVersiones()
         : UNO ? 'Puede seguir con el reactivo actual y los siguientes y volver a generar el PDF: entregue únicamente la última versión.'
-        : 'Si necesita corregir una respuesta puede hacerlo y volver a generar el PDF: entregue únicamente la última versión.');
+        : 'Si necesita corregir una respuesta puede hacerlo y volver a generar el PDF: entregue únicamente la última versión.') +
+      (BUZON ? '<br><span class="estado-buzon"></span>' : '');
+    if (BUZON) bzPinta();
     if (!veloVisible()) av.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -2006,6 +2022,239 @@
     if (POL.modo === 'cerrar') { bloquear(); velo('fin'); }
   }
 
+  // ------------------------------------------------- buzón de entregas (0.6.4)
+  /* Con meta.entregaBuzon y assets/buzon.js, el PDF que se descarga también se envía al buzón del profesor, sin
+     que el alumno haga nada más. Los bytes se guardan primero en IndexedDB: si la red falla, el envío se reintenta
+     mientras la página siga abierta y la próxima vez que se abra (también si la abre otro alumno en el mismo
+     equipo). Cada sesión terminada (folio) se envía una sola vez; volver a descargar el PDF no crea otro envío.
+     Sin el campo en banco.js, nada de esto se ejecuta y el examen es el de la 0.6.3. */
+  var BZ_ESPERAS = [3000, 10000, 30000, 60000];   // entre reintentos; después, cada 60 s
+  var bzTimer = null, bzEnCurso = false, bzOtraVez = false;
+  var bzMemoria = {};                             // sin IndexedDB (navegación privada): solo en esta página
+  var bzActual = null;                            // registro del folio de esta sesión, para el aviso
+
+  function bzPlataforma() { return escapa(B.meta.plataforma || 'la plataforma del curso'); }
+  function bzInstruccion() {
+    return 'Su examen se envía automáticamente al profesor: no tiene que subirlo a ninguna plataforma. ' +
+      'Conserve el PDF descargado como comprobante. ';
+  }
+  function bzVersiones() {
+    return 'Si corrige una respuesta y vuelve a generar el PDF, la versión nueva también se envía y se califica ' +
+      'la última.';
+  }
+  function bzSinDireccion() {
+    return 'Este examen debía enviarse solo, pero la página no trae la dirección del buzón. Suba el PDF, sin ' +
+      'modificarlo ni renombrarlo, a ' + bzPlataforma() + ' y avise al profesor. ';
+  }
+  function bzId(examen, matricula, folio) { return examen + '|' + V.normaliza(matricula) + '|' + folio; }
+
+  function bzDB(hecho) {
+    var listo = false;
+    function fin(db) { if (!listo) { listo = true; hecho(db); } }
+    try {
+      var req = window.indexedDB.open('sinodal_buzon', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('envios', { keyPath: 'id' }); };
+      req.onsuccess = function () { fin(req.result); };
+      req.onerror = function () { fin(null); };
+      req.onblocked = function () { fin(null); };
+    } catch (err) { fin(null); }
+  }
+  function bzTx(modo, accion, hecho) {           // accion(store) devuelve una petición o nada; hecho(ok, valor)
+    bzDB(function (db) {
+      if (!db) { hecho(false); return; }
+      var pet = null;
+      try {
+        var tx = db.transaction('envios', modo);
+        pet = accion(tx.objectStore('envios'));
+        tx.oncomplete = function () { db.close(); hecho(true, pet ? pet.result : undefined); };
+        tx.onerror = tx.onabort = function () { db.close(); hecho(false); };
+      } catch (err) { try { db.close(); } catch (e) { } hecho(false); }
+    });
+  }
+  function bzGuarda(reg, hecho) {
+    if (bzMemoria[reg.id]) { bzMemoria[reg.id] = reg; hecho(); return; }
+    bzTx('readwrite', function (s) { s.put(reg); }, function (ok) {
+      if (!ok) bzMemoria[reg.id] = reg;          // sin IndexedDB: se conserva mientras la página esté abierta
+      hecho();
+    });
+  }
+  function bzPendientes(hecho) {
+    bzTx('readonly', function (s) { return s.getAll(); }, function (ok, todos) {
+      var lista = (ok && todos ? todos : []).filter(function (r) {
+        return r.examen === BUZON.examen && r.estado === 'pendiente' && r.bytes;
+      });
+      Object.keys(bzMemoria).forEach(function (k) {
+        if (bzMemoria[k].estado === 'pendiente') lista.push(bzMemoria[k]);
+      });
+      lista.sort(function (a, b) { return a.creado - b.creado; });
+      hecho(lista);
+    });
+  }
+  function bzLee(id, hecho) {
+    if (bzMemoria[id]) { hecho(bzMemoria[id]); return; }
+    bzTx('readonly', function (s) { return s.get(id); }, function (ok, reg) { hecho(ok ? reg || null : null); });
+  }
+
+  /* pdf.js entrega aquí los bytes del PDF recién generado (justo antes de descargarlo). */
+  function bzNuevo(bytes) {
+    if (!estado.folio || !bytes) return;
+    var reg = {
+      id: bzId(BUZON.examen, estado.alumno.matricula, estado.folio), examen: BUZON.examen,
+      matricula: estado.alumno.matricula, folio: estado.folio, fin: estado.fin, archivo: estado.archivo,
+      bytes: bytes, estado: 'pendiente', intentos: 0, creado: Date.now()
+    };
+    bzLee(reg.id, function (previo) {
+      if (previo) {                               // otra descarga del mismo folio: no es otro envío
+        bzMuestra(previo);
+        if (previo.estado === 'pendiente') bzProgramar(0);
+        return;
+      }
+      bzMuestra(reg);
+      bzGuarda(reg, function () { bzProgramar(0); });
+    });
+  }
+
+  function bzHuella(bytes, hecho) {
+    try {
+      window.crypto.subtle.digest('SHA-256', bytes).then(function (h) {
+        hecho(Array.prototype.map.call(new Uint8Array(h), function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        }).join(''));
+      }, function () { hecho(''); });
+    } catch (err) { hecho(''); }
+  }
+
+  /* Un envío. hecho(tipo, datos): 'ok', 'reintento' (red, 5xx, 408, 429) o 'rechazo' (el buzón no lo acepta). */
+  function bzPost(reg, hecho) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var reloj = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+    var url = String(BUZON.url).replace(/\/+$/, '') + '/entregar?examen=' + encodeURIComponent(reg.examen) +
+      '&m=' + encodeURIComponent(reg.matricula) + '&fin=' + encodeURIComponent(reg.fin) +
+      '&folio=' + encodeURIComponent(reg.folio);
+    bzHuella(reg.bytes, function (local) {
+      window.fetch(url, {
+        method: 'POST', body: new Blob([reg.bytes], { type: 'application/pdf' }),
+        headers: { 'Content-Type': 'application/pdf' }, cache: 'no-store', credentials: 'omit',
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().then(function (d) { return [r.status, d || {}]; }, function () { return [r.status, {}]; });
+      }).then(function (x) {
+        clearTimeout(reloj);
+        var s = x[0], d = x[1];
+        if (s === 200 && d.ok) {
+          // El buzón calcula la huella de lo que recibió: debe ser la de los bytes descargados.
+          if (local && d.sha256 && d.sha256 !== local) { hecho('rechazo', { codigo: 'huella' }); return; }
+          hecho('ok', d);
+        } else if (s >= 400 && s < 500 && s !== 408 && s !== 429) {
+          hecho('rechazo', d);
+        } else {
+          hecho('reintento', d);
+        }
+      }, function () { clearTimeout(reloj); hecho('reintento', {}); });
+    });
+  }
+
+  function bzProgramar(ms) {
+    clearTimeout(bzTimer);
+    bzTimer = setTimeout(bzEnviar, ms);
+  }
+
+  function bzEnviar() {
+    if (!BUZON) return;
+    if (bzEnCurso) { bzOtraVez = true; return; }   // llegó otra versión mientras se enviaba: otra pasada al final
+    bzEnCurso = true;
+    bzOtraVez = false;
+    bzPendientes(function (lista) {
+      (function siguiente(i) {
+        if (i >= lista.length) {
+          bzEnCurso = false;
+          if (bzOtraVez) { bzOtraVez = false; bzProgramar(0); }
+          return;
+        }
+        var reg = lista[i];
+        bzMuestra(reg, 'enviando');
+        bzPost(reg, function (tipo, d) {
+          reg.intentos = (reg.intentos || 0) + 1;
+          if (tipo === 'ok') {
+            reg.estado = 'enviado';
+            reg.recibo = { recibido: d.recibido, sha256: d.sha256, ruta: d.ruta };
+            reg.bytes = null;                     // recibido: el PDF ya no se guarda en este equipo
+          } else if (tipo === 'rechazo') {
+            reg.estado = 'rechazado';
+            reg.codigo = String(d.codigo || '');
+            reg.motivo = String(d.motivo || d.codigo || '');
+            reg.bytes = null;                     // el alumno lo entrega por la plataforma; no se guarda aquí
+          }
+          bzGuarda(reg, function () {
+            bzMuestra(reg, tipo === 'reintento' ? 'reintento' : '');
+            if (tipo === 'reintento') {
+              bzEnCurso = false;
+              bzOtraVez = false;                  // el reintento programado vuelve a leer todos los pendientes
+              bzProgramar(BZ_ESPERAS[Math.min(reg.intentos, BZ_ESPERAS.length) - 1]);
+              return;
+            }
+            siguiente(i + 1);
+          });
+        });
+      })(0);
+    });
+  }
+
+  /* El aviso solo habla del envío de esta sesión; los pendientes de otros alumnos del mismo equipo se envían en
+     silencio. */
+  function bzMuestra(reg, fase) {
+    if (!reg || !estado.folio || reg.folio !== estado.folio ||
+        V.normaliza(reg.matricula) !== V.normaliza(estado.alumno.matricula)) return;
+    bzActual = { estado: reg.estado, fase: fase || '', recibo: reg.recibo || null, motivo: reg.motivo || '',
+                 codigo: reg.codigo || '' };
+    bzPinta();
+  }
+  function bzHora(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : dosDig(d.getHours()) + ':' + dosDig(d.getMinutes()) + ':' + dosDig(d.getSeconds());
+  }
+  function bzTexto() {
+    var a = bzActual;
+    if (!a) return '';
+    if (a.estado === 'enviado' && a.recibo) {
+      return '<b>' + 'Examen recibido por el profesor' + '</b> · ' + bzHora(a.recibo.recibido) + ' · ' +
+        'comprobante' + ' <code>' + escapa(String(a.recibo.sha256 || '').slice(0, 8)) + '</code>. ' +
+        'No tiene que hacer nada más.';
+    }
+    if (a.estado === 'rechazado') {
+      return '<b>' + 'El buzón no aceptó el envío' + '</b>' + (a.codigo ? ' (' + escapa(a.codigo) + ')' : '') + '. ' +
+        'Suba el PDF descargado, sin modificarlo ni renombrarlo, a ' + bzPlataforma() + ' y avise al profesor.';
+    }
+    if (a.fase === 'reintento') {
+      return '<b>' + 'Todavía no se pudo enviar su examen' + '</b>. ' +
+        'Se reintenta solo mientras esta página siga abierta: no la cierre. Si el aviso no cambia en unos minutos, ' +
+        'suba el PDF descargado a ' + bzPlataforma() + ' y avise al profesor.';
+    }
+    if (a.estado === 'sin_pdf') {
+      return '<b>' + 'Su examen todavía no se ha enviado' + '</b>. ' +
+        'Pulse «Descargar el PDF»: el mismo archivo se envía al profesor.';
+    }
+    return 'Enviando su examen al profesor…';
+  }
+  function bzPinta() {
+    var html = bzTexto();
+    $$('.estado-buzon').forEach(function (el) {
+      el.innerHTML = html;
+      el.style.color = !bzActual ? '' : bzActual.estado === 'enviado' ? '#067647'
+        : bzActual.estado === 'rechazado' || bzActual.fase === 'reintento' ? '#b42318' : '';
+    });
+  }
+  /* Una sesión terminada que se vuelve a abrir muestra el estado de su envío. */
+  function bzRefresca() {
+    if (!BUZON || !estado.folio) return;
+    bzLee(bzId(BUZON.examen, estado.alumno.matricula, estado.folio), function (reg) {
+      if (reg) { bzMuestra(reg); return; }
+      // Terminada sin PDF (cerrada por la política con la página oculta): nada se ha enviado todavía.
+      bzActual = { estado: 'sin_pdf', fase: '', recibo: null, motivo: '', codigo: '' };
+      bzPinta();
+    });
+  }
+
   // -------------------------------------------------------------- arranque
   document.addEventListener('DOMContentLoaded', function () {
     $('#logo').src = window.EXAMEN_LOGO;
@@ -2042,6 +2291,11 @@
       return seleccion(COMPLETO, COMP, matricula, sesion);
     };
     window.addEventListener('storage', otraPestana);   // 0.5.1, un reactivo a la vez
+    if (BUZON) {                               // 0.6.4: envíos pendientes de esta u otra visita
+      window.addEventListener('online', function () { bzProgramar(0); });
+      bzProgramar(0);
+      window.EXAMEN_BUZON_ESTADO = function () { return bzActual ? JSON.parse(JSON.stringify(bzActual)) : null; };
+    }
     window.EXAMEN_HUELLA_ACCESO = function (m, sal, hex) {
       return sha256hex('sinodal-acceso|' + sal + '|' + canonAcceso(m)).slice(0, hex || 4);
     };

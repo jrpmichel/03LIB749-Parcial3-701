@@ -72,7 +72,8 @@ window.EXAMEN_BANCO = {
     "cantidad": 20,
     "puntos": 30
    }
-  ]
+  ],
+  "entregaBuzon": true
  },
  "teoricos": [
   {
