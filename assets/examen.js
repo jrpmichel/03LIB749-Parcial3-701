@@ -375,6 +375,7 @@
   var timerFuera = null;
   var ignorarFocoHasta = 0;
   var pdfPendiente = false;
+  var componentesListos = true;   // 0.6.3: falso mientras falte jsPDF o pdf.js en la portada
 
   function registraEvento(tipo, det) {
     var e = estado.integridad.eventos;
@@ -1308,7 +1309,7 @@
 
     // El PDF de un cierre ocurrido con la ventana en segundo plano se descarga al volver.
     function alVolver() {
-      if (pdfPendiente && !document.hidden) { try { descargarPDF(); } catch (err) { } }
+      if (pdfPendiente && !document.hidden) { try { descargarConComponentes(); } catch (err) { } }
     }
     document.addEventListener('visibilitychange', alVolver);
     window.addEventListener('focus', alVolver);
@@ -1427,7 +1428,7 @@
     bloquear();
     velo('fin');
     if (!presente()) { pdfPendiente = true; return; }
-    try { descargarPDF(); } catch (err) { /* el velo ya muestra el error y el botón para reintentar */ }
+    try { descargarConComponentes(); } catch (err) { /* el velo ya muestra el error y el botón para reintentar */ }
   }
 
   // ----------------------------------------------------------- pantalla completa
@@ -1520,7 +1521,7 @@
 
   function botonVelo() {
     var v = $('#velo');
-    if (v.classList.contains('fin')) { try { descargarPDF(); } catch (err) { } return; }
+    if (v.classList.contains('fin')) { try { descargarConComponentes(); } catch (err) { } return; }
     v.hidden = true;
     entrarPantallaCompleta();
   }
@@ -1563,7 +1564,12 @@
   function validaPortada() {
     var nombre = $('#fNombre').value.trim();
     var mat = $('#fMatricula').value.trim();
-    var ok = nombre.length >= 6 && V.normaliza(mat).length >= 4 && $('#fDeclaro').checked;
+    if (!componentesListos && !faltanComponentes().length) {   // llegó tarde, después de la espera
+      componentesListos = true;
+      $('#avisoPortada').textContent = '';
+      $('#avisoPortada').classList.remove('error-acceso');
+    }
+    var ok = nombre.length >= 6 && V.normaliza(mat).length >= 4 && $('#fDeclaro').checked && componentesListos;
     $('#btnIniciar').disabled = !ok;
     return ok;
   }
@@ -1623,6 +1629,25 @@
     ig.msFuera += hueco;
     registraEvento('salida', 'recarga de la página, ' + Math.round(hueco / 1000) + ' s');
     return true;
+  }
+
+  /* 0.6.3: el problema debe aparecer al empezar, no al entregar. Si falta un componente del PDF se vuelve a pedir;
+     si no llega, la portada lo avisa y no deja iniciar. */
+  function revisaComponentes() {
+    if (!faltanComponentes().length) return;
+    componentesListos = false;
+    var av = $('#avisoPortada');
+    av.textContent = 'Preparando el examen…';
+    conPDF(function () {
+      componentesListos = true;
+      if (av.textContent === 'Preparando el examen…') av.textContent = '';
+      validaPortada();
+    }, function (err) {
+      av.textContent = 'Falta un componente del examen (' + faltanComponentes().join(', ') + '). ' +
+        'Recargue la página; si el aviso continúa, avise al profesor.';
+      av.classList.add('error-acceso');
+      if (window.console) console.error(err);
+    });
   }
 
   function iniciar() {
@@ -1766,6 +1791,85 @@
     $('#chipReloj').textContent = hhmmss(ms);
   }
 
+  /* 0.6.3 · Componentes del PDF (incidente LEM537-P3). Si vendor/jspdf.umd.min.js o assets/pdf.js no llegaron
+     (una falla pasajera de la red), se vuelven a pedir sin recargar la página, para no contar una salida. */
+  var PDF_INTENTOS = 2;          // por componente
+  var PDF_ESPERA_MS = 20000;     // un script que no responde cuenta como fallido
+  var cargandoPDF = null;        // [{listo, error}] mientras hay una recarga en curso
+
+  function faltanComponentes() {
+    var f = [];
+    if (!window.jspdf) f.push('jsPDF');
+    if (!window.EXAMEN_PDF) f.push('pdf.js');
+    return f;
+  }
+
+  function cargaScript(src, hecho) {
+    var s = document.createElement('script'), listo = false;
+    function fin() {
+      if (listo) return;
+      listo = true;
+      clearTimeout(t);
+      hecho();
+    }
+    var t = setTimeout(fin, PDF_ESPERA_MS);
+    s.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+    s.onload = fin;
+    s.onerror = fin;
+    document.head.appendChild(s);
+  }
+
+  /* Llama a listo() cuando jsPDF y pdf.js están disponibles, o a error(err) si no se pudieron cargar. Las llamadas
+     que llegan mientras hay una recarga en curso esperan la misma. */
+  function conPDF(listo, error) {
+    if (!faltanComponentes().length) { listo(); return; }
+    if (cargandoPDF) { cargandoPDF.push({ listo: listo, error: error }); return; }
+    cargandoPDF = [{ listo: listo, error: error }];
+    var intentos = { jsPDF: 0, 'pdf.js': 0 };
+    function termina(err) {
+      var q = cargandoPDF;
+      cargandoPDF = null;
+      q.forEach(function (c) { if (err) c.error(err); else c.listo(); });
+    }
+    function paso() {
+      var f = faltanComponentes();
+      if (!f.length) { termina(null); return; }
+      var c = f[0];
+      if (intentos[c] >= PDF_INTENTOS) { termina(new Error(f.join(', '))); return; }
+      intentos[c]++;
+      cargaScript(c === 'jsPDF' ? 'vendor/jspdf.umd.min.js' : 'assets/pdf.js', paso);
+    }
+    paso();
+  }
+
+  /* El aviso al alumno cuando no se pudo preparar el PDF; el detalle técnico va a la bitácora. */
+  function errorComponentes(err) {
+    registraEvento('pdf', 'no se pudo preparar el PDF (' + err.message + ')');
+    guarda();
+    if (veloVisible()) {
+      var previo = $('#veloTexto .error-pdf');
+      if (previo) previo.parentNode.removeChild(previo);
+      $('#veloTexto').innerHTML += '<p class="error-pdf" style="color:#b42318"><b>' +
+        'No se pudo preparar el PDF.</b> Pulse de nuevo el botón para reintentar; si vuelve a fallar, recargue la ' +
+        'página en este mismo navegador. Sus respuestas se conservan. No use otra ventana ni otro navegador.</p>';
+    } else {
+      avisa('No se pudo preparar el PDF.\n\nPulse de nuevo el botón para reintentar; si vuelve a fallar, ' +
+            'recargue la página en este mismo navegador. Sus respuestas se conservan. No use otra ventana ni otro ' +
+            'navegador.');
+    }
+  }
+
+  /* descargarPDF, recargando antes los componentes que falten. Sin faltantes es la llamada de siempre (lanza si
+     falla); con faltantes, el error se muestra aquí. */
+  function descargarConComponentes() {
+    if (!faltanComponentes().length) { descargarPDF(); return; }
+    pdfPendiente = false;
+    conPDF(function () {
+      if (pasiva) return;
+      try { descargarPDF(); } catch (err) { /* descargarPDF ya mostró el error */ }
+    }, function (err) { if (!pasiva) errorComponentes(err); });
+  }
+
   function descargarPDF() {
     pdfPendiente = false;
     try {
@@ -1804,7 +1908,7 @@
 
   function generarPDF() {
     if (pasiva) return;                         // 0.5.1: otra pestaña lleva la sesión
-    if (terminado()) { descargarPDF(); return; }
+    if (terminado()) { descargarConComponentes(); return; }
     var p = pendientes();
     var aviso = p.length ? 'Quedan ' + p.length + ' reactivo(s) incompleto(s): ' + p.join(', ') + '.\n\n' : '';
     if (POL.modo === 'cerrar') {
@@ -1835,15 +1939,48 @@
         if (terminado()) return;                // la política lo cerró mientras tanto: bloquear() ya dejó el botón
         b.textContent = t;
         if (POL.modo !== 'cerrar') libera();
-        entregar();
-        if (!terminado() && POL.modo === 'cerrar') libera();   // el PDF falló: el examen sigue abierto
+        entregar(function () {
+          if (!terminado() && POL.modo === 'cerrar') libera();   // el PDF falló: el examen sigue abierto
+        });
       });
       return;
     }
     entregar();
   }
 
-  function entregar() {
+  /* hecho() se llama al terminar, se haya generado o no el PDF. Si falta un componente, se recarga antes de sellar:
+     mientras tanto el botón queda deshabilitado y las respuestas no se modifican. */
+  function entregar(hecho) {
+    hecho = hecho || function () { };
+    if (!faltanComponentes().length) { entregarYa(); hecho(); return; }
+    var b = $('#btnGenerar'), t = b.textContent;
+    var campos = $$('#pantallaExamen textarea, #pantallaExamen input').filter(function (el) { return !el.readOnly; });
+    var botones = $$('#listaMultiple input[type="radio"], #listaMultiple .quitar-eleccion')
+      .filter(function (el) { return !el.disabled; });
+    campos.forEach(function (el) { el.readOnly = true; });
+    botones.forEach(function (el) { el.disabled = true; });
+    b.disabled = true;
+    b.textContent = 'Preparando el PDF…';
+    function libera() {
+      if (pasiva) return;                       // otra pestaña tomó la sesión: botón y campos siguen cerrados
+      b.disabled = false;
+      if (terminado()) return;                  // cerrado: bloquear() ya dejó los campos y el botón
+      b.textContent = t;
+      campos.forEach(function (el) { if (!el.closest('.cerrado')) el.readOnly = false; });
+      botones.forEach(function (el) { if (!el.closest('.cerrado')) el.disabled = false; });
+    }
+    conPDF(function () {
+      libera();
+      if (!terminado() && !pasiva) entregarYa();   // la política pudo cerrarlo mientras tanto: ya generó su PDF
+      hecho();
+    }, function (err) {
+      libera();
+      if (!pasiva) errorComponentes(err);
+      hecho();
+    });
+  }
+
+  function entregarYa() {
     var antes = { fin: estado.fin, folio: estado.folio };
     // 0.5.1: un PDF antes del último reactivo trae los enunciados que aún no se mostraban; queda en la bitácora.
     var anotado = false;
@@ -1893,6 +2030,7 @@
     });
 
     instalaIntegridad();
+    revisaComponentes();
     validaPortada();
 
     // Diagnóstico para el profesor: copia de solo lectura del estado (modificarla no altera la sesión).

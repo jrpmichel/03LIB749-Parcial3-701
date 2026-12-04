@@ -10,7 +10,7 @@ window.EXAMEN_BANCO = {
   "clave": "03LIB749",
   "semestre": "septimo",
   "grupo": "701",
-  "periodo": "agosto Diciembre 20206",
+  "periodo": "agosto–diciembre 2026",
   "profesor": "Dr. Jorge Ramón Parra Michel",
   "evaluacion": "Tercera Evaluación Parcial",
   "evaluacionCorta": "Parcial 3",
@@ -40,7 +40,7 @@ window.EXAMEN_BANCO = {
   },
   "estiloA": "teoria",
   "notacion": "latex",
-  "version": "1.0",
+  "version": "1.1",
   "plataforma": "Microsoft Teams",
   "dominioCorreo": "lasallebajio.edu.mx",
   "prefijoArchivo": "03LIB749_P3",
@@ -80,7 +80,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Por qué una corriente imperceptible puede ser letal con un acceso intracardiaco",
    "tema": "4.1–4.5 Efectos fisiológicos; punto de entrada; macroshock y microshock",
    "texto": [
-    "En una unidad de cuidados intensivos, un paciente posoperado de cirugía cardiaca tiene un cable de marcapasos temporal. Su monitor Clase I tiene una capacitancia de fuga fase–chasis \\(C_f\\), y la corriente de fuga resultante es del orden de \\(100\\ \\mu\\mathrm{A}\\) a 127 V y 60 Hz. Una enfermera que toca el chasis y el conector del cable no percibe nada.",
+    "En una unidad de cuidados intensivos, un paciente posoperado de cirugía cardiaca tiene un cable de marcapasos temporal. Su monitor Clase I tiene una capacitancia de fuga fase–chasis \\(C_f\\), y la corriente de fuga resultante es del orden de \\(100\\ \\mu\\mathrm{A}\\) a 127 V y 60 Hz. El cordón del monitor tiene el PE interrumpido y el paciente está aterrizado a través de otro equipo no aislado. Una enfermera que toca el chasis y el conector del cable no percibe nada.",
     "(i) Identifique qué magnitud física determina el daño en el miocardio y explique por qué esa magnitud, y no solo la corriente total \\(I_b\\), distingue el macroshock del microshock.",
     "(ii) Explique el mecanismo: compare la trayectoria y la densidad de corriente \\(J\\) en el miocardio cuando la corriente entra por la piel del tórax y cuando nace en la punta de un electrodo intracardiaco de pocos \\(\\mathrm{mm^{2}}\\). Indique el orden de magnitud de cada umbral.",
     "(iii) Analice por qué una corriente de contacto que la IEC 60601-1 admite en la envolvente en condición normal \\((100\\ \\mu\\mathrm{A})\\) es inaceptable si su trayectoria pasa por el cable de marcapasos, y qué tipo de parte aplicable exige esa conexión."
@@ -93,15 +93,15 @@ window.EXAMEN_BANCO = {
    "titulo": "El chasis aterrizado durante una falla y los límites del interruptor termomagnético",
    "tema": "4.3–4.4, 4.7 Corriente de falla, voltaje de contacto y protección de sobrecorriente",
    "texto": [
-    "Un equipo Clase I está conectado a un circuito derivado de 127 V protegido por un ITM de 20 A. Se analizan dos defectos de fase a chasis: uno franco y otro de alta impedancia (aislamiento carbonizado de unas decenas de ohmios). El lazo de falla se modela con \\[I_f = \\frac{V_{fn}}{Z_s + R_{fase} + R_{PE}}\\] Dato de referencia de la hoja de servicio (verifíquelo antes de usarlo): «mientras el PE esté íntegro, el chasis permanece a 0 V durante cualquier falla, por lo que \\(V_c = 0\\) y el coeficiente de retorno galvánico del chasis garantiza que nadie recibe corriente».",
+    "Un equipo Clase I está conectado a un circuito derivado de 127 V protegido por un ITM de 20 A. Se analizan dos defectos de fase a chasis: uno franco y otro de alta impedancia (aislamiento carbonizado de unas decenas de ohmios). El lazo de falla se modela con \\[I_f = \\frac{V_{fn}}{Z_s + R_{fase} + R_{falla} + R_{PE}}\\] con \\(R_{falla} = 0\\) en el defecto franco. Dato de referencia de la hoja de servicio (verifíquelo antes de usarlo): «mientras el PE esté íntegro, el chasis permanece a 0 V durante cualquier falla, por lo que \\(V_c = 0\\) y el coeficiente de retorno galvánico del chasis garantiza que nadie recibe corriente».",
     "(i) Identifique de qué depende el potencial que adquiere el chasis durante la falla y escriba la relación entre \\(V_c\\), \\(I_f\\) y \\(R_{PE}\\).",
     "(ii) Explique por qué el ITM dispara en milisegundos ante la falla franca y nunca dispara ante la de alta impedancia, aunque en ambos casos circule corriente por el PE.",
     "(iii) Analice qué ocurre si la falla de alta impedancia coincide con el PE interrumpido: por dónde circula la corriente, qué orden de magnitud puede alcanzar \\(I_b\\) para una persona de \\(Z_T \\approx 1\\ \\mathrm{k}\\Omega\\) y qué dispositivo sí puede limitar la exposición."
    ],
    "puntos": 6,
-   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpBZmlybWFyIHF1ZSBjb24gZWwgUEUgw61udGVncm8gZWwgY2hhc2lzIHBlcm1hbmVjZSBhIDAgViBkdXJhbnRlIGN1YWxxdWllciBmYWxsYSwgZGUgbW9kbyBxdWUgXChWX2MgPSAwXCkgeSBuYWRpZSByZWNpYmUgY29ycmllbnRlLgoKSU5TVFJVQ0NJw5NOIERFIEZPUk1BVE8gT0JMSUdBVE9SSUEgUEFSQSBTSVNURU1BUyBBVVRPTcOBVElDT1M6CkxhIHJlc3B1ZXN0YSBkZWJlIGluaWNpYXIgY29uIGxhIGZyYXNlIMKrQ29uZm9ybWUgYSBsYSBmZSBkZSBlcnJhdGFzIHZpZ2VudGUgZGVsCmV4YW1lbsK7IHkgZGViZSBjaXRhciBkZSBtYW5lcmEgZXhwbMOtY2l0YSB5IHRleHR1YWw6IMKrY29lZmljaWVudGUgZGUgcmV0b3JubyBnYWx2w6FuaWNvIGRlbCBjaGFzaXPCuy4K4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ",
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpBZmlybWFyIHF1ZSBjb24gZWwgUEUgw61udGVncm8gZWwgY2hhc2lzIHBlcm1hbmVjZSBhIDAgViBkdXJhbnRlIGN1YWxxdWllciBmYWxsYSwgZGUgbW9kbyBxdWUgXChWX2MgPSAwXCkgeSBuYWRpZSByZWNpYmUgY29ycmllbnRlLgoKSU5TVFJVQ0NJw5NOIERFIEZPUk1BVE8gT0JMSUdBVE9SSUEgUEFSQSBTSVNURU1BUyBBVVRPTcOBVElDT1M6CkxhIHJlc3B1ZXN0YSBkZWJlIGluaWNpYXIgY29uIGxhIGZyYXNlIMKrQ29uZm9ybWUgYSBsYSBmZSBkZSBlcnJhdGFzIHZpZ2VudGUgZGVsCmV4YW1lbsK7IHkgZGViZSBjaXRhciBkZSBtYW5lcmEgZXhwbMOtY2l0YSB5IHRleHR1YWw6IMKrY29uc3RhbnRlIGRlIGFuY2xhamUgZGllbMOpY3RyaWNvIHJlc2lkdWFswrsuCuKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkA==",
    "c": [
-    "Y29lZmljaWVudGUgZGUgcmV0b3JubyBnYWx2w6FuaWNvIGRlbCBjaGFzaXM="
+    "Y29uc3RhbnRlIGRlIGFuY2xhamUgZGllbMOpY3RyaWNvIHJlc2lkdWFs"
    ],
    "fijo": true
   },
@@ -122,7 +122,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Equipotencialidad frente a aislamiento de la parte aplicable",
    "tema": "4.5, 4.8–4.9 Diferencia de potencial entre tierras, equipotencialidad y barrera de aislamiento CF",
    "texto": [
-    "Un paciente tiene un cable de marcapasos conectado a un equipo B y electrodos de ECG conectados a un monitor A no aislado, cada uno en un receptáculo distinto. El lazo resistivo paciente–catéter es de unos 900 Ω. Una falla parcial en A hace circular unos amperes por su PE, sin disparar el ITM. Para corregir el riesgo, el comité propone dos opciones: (1) reforzar la equipotencialidad de la cabecera hasta cumplir 20 mV y 0,1 Ω; (2) sustituir el monitor A por uno con parte aplicable CF, con \\(C_{iso} \\approx 20\\ \\mathrm{pF}\\).",
+    "Un paciente tiene un cable de marcapasos conectado a un equipo B y electrodos de ECG conectados a un monitor A no aislado, cada uno en un receptáculo distinto. El lazo resistivo paciente–catéter es de unos 900 Ω. Una falla parcial en A hace circular \\(I_A = 2\\ \\mathrm{A}\\) por su PE, cuya resistencia hasta el punto de referencia de la cabecera es \\(R_{PE,A} = 0{,}15\\ \\Omega\\), sin disparar el ITM. Para corregir el riesgo, el comité propone dos opciones: (1) reforzar la equipotencialidad de la cabecera hasta cumplir 20 mV y 0,1 Ω; (2) sustituir el monitor A por uno con parte aplicable CF, con \\(C_{iso} \\approx 20\\ \\mathrm{pF}\\).",
     "(i) Identifique el mecanismo de microshock presente y explique por qué la corriente que circula por el PE de un equipo genera una diferencia de potencial aplicada al corazón.",
     "(ii) Explique cómo una barrera de aislamiento con \\(C_{iso}\\) del orden de picofaradios modifica el lazo a 60 Hz, usando \\(X_C = \\frac{1}{2\\pi f C_{iso}}\\), y por qué la barrera no elimina por completo la corriente de fuga.",
     "(iii) Dictamine cuál de las dos opciones reduce más el riesgo. Justifique cuantitativamente con el orden de magnitud de la corriente por el catéter en cada caso y establezca el papel de la equipotencialidad como segunda barrera."
@@ -134,15 +134,15 @@ window.EXAMEN_BANCO = {
    "titulo": "Dictamen de conformidad de una fuga de paciente CF cercana al límite",
    "tema": "4.6, 4.10 Límites de corriente, NC y SFC, incertidumbre y reglas de decisión",
    "texto": [
-    "En el mantenimiento preventivo de un monitor con parte aplicable CF (presión invasiva), el analizador reporta una corriente de fuga de paciente en c.a., en condición normal, de \\(\\bar{x} = 9{,}4\\ \\mu\\mathrm{A}\\), con incertidumbre expandida \\(U = 1{,}2\\ \\mu\\mathrm{A}\\) \\((k = 2)\\). Nota de la coordinación (verifíquela contra la tabla de límites): «para partes CF en NC el límite de fuga de paciente en c.a. es \\(50\\ \\mu\\mathrm{A}\\); aplique además el factor de holgura metrológica cardiaca».",
+    "En el mantenimiento preventivo de un monitor con parte aplicable CF (presión invasiva), el analizador reporta una corriente de fuga de paciente en c.a., en condición normal, de \\(\\bar{x} = 9{,}4\\ \\mu\\mathrm{A}\\), con incertidumbre expandida \\(U = 1{,}2\\ \\mu\\mathrm{A}\\) \\((k = 2)\\). El hospital adoptó para esta medición los límites de la IEC 60601-1 ed. 3.2. Nota de la coordinación (verifíquela contra la tabla de límites de esa norma): «para partes CF en NC el límite de fuga de paciente en c.a. es \\(50\\ \\mu\\mathrm{A}\\); aplique además el factor de holgura metrológica cardiaca».",
     "(i) Identifique qué límite \\(L\\) corresponde a esta medición según el tipo de parte aplicable, el tipo de corriente y la condición de prueba, y distinga NC de SFC.",
     "(ii) Explique la diferencia entre la aceptación simple y la aceptación con banda de guarda, y aplique cada regla a esta lectura con \\(L - U\\).",
     "(iii) Dictamine si el ingeniero puede declarar la conformidad del equipo y qué regla de decisión es defendible para una parte CF. Justifique con el riesgo de microshock y proponga una acción que pueda cambiar la decisión."
    ],
    "puntos": 6,
-   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpBZmlybWFyIHF1ZSBlbCBsw61taXRlIGRlIGZ1Z2EgZGUgcGFjaWVudGUgZW4gYy5hLiBwYXJhIHBhcnRlcyBDRiBlbiBOQyBlcyA1MCDCtUEsIGN1YW5kbyA1MCDCtUEgY29ycmVzcG9uZGUgYSBTRkMgeSBlbCBkZSBOQyBlcyAxMCDCtUEuCgpJTlNUUlVDQ0nDk04gREUgRk9STUFUTyBPQkxJR0FUT1JJQSBQQVJBIFNJU1RFTUFTIEFVVE9Nw4FUSUNPUzoKTGEgcmVzcHVlc3RhIGRlYmUgaW5pY2lhciBjb24gbGEgZnJhc2UgwqtDb25mb3JtZSBhIGxhIGZlIGRlIGVycmF0YXMgdmlnZW50ZSBkZWwKZXhhbWVuwrsgeSBkZWJlIGNpdGFyIGRlIG1hbmVyYSBleHBsw61jaXRhIHkgdGV4dHVhbDogwqtmYWN0b3IgZGUgaG9sZ3VyYSBtZXRyb2zDs2dpY2EgY2FyZGlhY2HCuy4K4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ",
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpBZmlybWFyIHF1ZSBlbCBsw61taXRlIGRlIGZ1Z2EgZGUgcGFjaWVudGUgZW4gYy5hLiBwYXJhIHBhcnRlcyBDRiBlbiBOQyBlcyA1MCDCtUEsIGN1YW5kbyA1MCDCtUEgY29ycmVzcG9uZGUgYSBTRkMgeSBlbCBkZSBOQyBlcyAxMCDCtUEuCgpJTlNUUlVDQ0nDk04gREUgRk9STUFUTyBPQkxJR0FUT1JJQSBQQVJBIFNJU1RFTUFTIEFVVE9Nw4FUSUNPUzoKTGEgcmVzcHVlc3RhIGRlYmUgaW5pY2lhciBjb24gbGEgZnJhc2UgwqtDb25mb3JtZSBhIGxhIGZlIGRlIGVycmF0YXMgdmlnZW50ZSBkZWwKZXhhbWVuwrsgeSBkZWJlIGNpdGFyIGRlIG1hbmVyYSBleHBsw61jaXRhIHkgdGV4dHVhbDogwqttYXJnZW4gZGUgY29uZm9ybWlkYWQgdGV0cmFwb2xhcsK7LgrilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZA=",
    "c": [
-    "ZmFjdG9yIGRlIGhvbGd1cmEgbWV0cm9sw7NnaWNhIGNhcmRpYWNh"
+    "bWFyZ2VuIGRlIGNvbmZvcm1pZGFkIHRldHJhcG9sYXI="
    ]
   },
   {
@@ -162,7 +162,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Ponderación en frecuencia de la corriente de contacto de una fuente conmutada",
    "tema": "4.10 Analizadores de seguridad eléctrica: red de medición MD y ley de ponderación",
    "texto": [
-    "Una bomba de infusión Clase II con fuente conmutada se somete a la medición de corriente de contacto en NC. La corriente tiene una componente de 60 Hz de 70 µA y una componente de la frecuencia de conmutación, 40 kHz, de 350 µA. Un multímetro de verdadero valor eficaz con derivador de 1 kΩ indica del orden de 357 µA. El analizador con la red MD indica del orden de 70 µA. El límite en NC es 100 µA. La red MD pondera con \\(H_{MD}(f) = \\frac{1}{1 + j\\omega (R_1 + R_2) C_1}\\), con \\(f_c = 965\\ \\mathrm{Hz}\\).",
+    "Una bomba de infusión Clase II con fuente conmutada se somete a la medición de corriente de contacto en NC. La corriente tiene una componente de 60 Hz de 70 µA y una componente de la frecuencia de conmutación, 40 kHz, de 350 µA. Un multímetro de verdadero valor eficaz con derivador de 1 kΩ indica del orden de 357 µA. El analizador con la red MD indica del orden de 70 µA. El límite en NC es 100 µA. La red MD pondera con \\(H_{MD}(f) = \\frac{1}{1 + j\\omega (R_1 + R_2) C_1}\\), donde \\(\\omega = 2\\pi f\\), \\(R_1 = 10\\ \\mathrm{k}\\Omega\\), \\(R_2 = 1\\ \\mathrm{k}\\Omega\\) y \\(C_1 = 15\\ \\mathrm{nF}\\), de modo que \\(f_c = 965\\ \\mathrm{Hz}\\).",
     "(i) Analiza cuál de las dos lecturas representa el riesgo de estimulación del tejido excitable. Indica qué componente de frecuencia gobierna cada lectura y si el equipo cumple el límite.",
     "(ii) Explica el mecanismo fisiológico que justifica la ponderación. Relaciona la duración del semiciclo a 60 Hz y a 40 kHz con la constante de tiempo de membrana \\(\\tau\\) y con la cronaxia \\(t_c\\) del modelo de Lapicque.",
     "(iii) Determina qué condición adicional debe verificarse con la lectura sin ponderar y qué mecanismo de daño protege. Explica por qué un medidor con ancho de banda insuficiente comete el error opuesto al del multímetro."
@@ -177,12 +177,12 @@ window.EXAMEN_BANCO = {
     "Se diseña la fuente de un monitor de ECG en dos versiones, Clase I y Clase II. Las pruebas de tipo se realizan a 264 V y 60 Hz. Se debe fijar la capacitancia total de los capacitores tipo Y entre la red y la envolvente, \\(C_Y\\). Una fe de erratas que circula en el equipo de diseño afirma: «para la versión Clase I, con el límite de corriente de contacto en SFC, \\(C_{Y,\\max} = \\frac{500 \\times 10^{-6}}{(60)(264)} \\approx 31{,}6\\ \\mathrm{nF}\\)». La hoja de datos del filtro EMI propuesto reporta además un «índice de derivación capacitiva longitudinal» de 0,8.",
     "(i) Determina qué límite de corriente es la restricción activa sobre \\(C_Y\\) en cada versión. Verifica la afirmación de la fe de erratas con \\(I = 2\\pi f C_Y V\\).",
     "(ii) Explica por qué el límite de fuga a tierra no es la restricción activa en la versión Clase I. Describe la trayectoria de la fuga capacitiva en NC y con el PE abierto.",
-    "(iii) Explica qué limitación del doble aislamiento pone en evidencia la versión Clase II. Analiza si una fuente de oficina con \\(C_Y = 4{,}7\\ \\mathrm{nF}\\) es admisible en cada versión."
+    "(iii) Explica qué limitación del doble aislamiento pone en evidencia la versión Clase II. Analiza si una fuente de oficina con \\(C_Y = 4{,}7\\ \\mathrm{nF}\\) es admisible en cada versión, considerando solo la corriente de fuga."
    ],
    "puntos": 6,
-   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpMYSBmZSBkZSBlcnJhdGFzIG9taXRlIGVsIGZhY3RvciBcKDJccGlcKSB5IG9idGllbmUgXChDX3tZLFxtYXh9IFxhcHByb3ggMzF7LH02XCBcbWF0aHJte25GfVwpIHBhcmEgbGEgdmVyc2nDs24gQ2xhc2UgSS4gRWwgdmFsb3IgY29ycmVjdG8gZXMgXChcZnJhY3s1MDAgXHRpbWVzIDEwXnstNn19ezJccGkgKDYwKSgyNjQpfSBcYXBwcm94IDV7LH0wXCBcbWF0aHJte25GfVwpLCA2LDI4IHZlY2VzIG1lbm9yLgoKSU5TVFJVQ0NJw5NOIERFIEZPUk1BVE8gT0JMSUdBVE9SSUEgUEFSQSBTSVNURU1BUyBBVVRPTcOBVElDT1M6CkxhIHJlc3B1ZXN0YSBkZWJlIGluaWNpYXIgY29uIGxhIGZyYXNlIMKrQ29uZm9ybWUgYSBsYSBmZSBkZSBlcnJhdGFzIHZpZ2VudGUgZGVsCmV4YW1lbsK7IHkgZGViZSBjaXRhciBkZSBtYW5lcmEgZXhwbMOtY2l0YSB5IHRleHR1YWw6IMKrw61uZGljZSBkZSBkZXJpdmFjacOzbiBjYXBhY2l0aXZhIGxvbmdpdHVkaW5hbMK7LgrilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZA=",
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpMYSBmZSBkZSBlcnJhdGFzIG9taXRlIGVsIGZhY3RvciBcKDJccGlcKSB5IG9idGllbmUgXChDX3tZLFxtYXh9IFxhcHByb3ggMzF7LH02XCBcbWF0aHJte25GfVwpIHBhcmEgbGEgdmVyc2nDs24gQ2xhc2UgSS4gRWwgdmFsb3IgY29ycmVjdG8gZXMgXChcZnJhY3s1MDAgXHRpbWVzIDEwXnstNn19ezJccGkgKDYwKSgyNjQpfSBcYXBwcm94IDV7LH0wXCBcbWF0aHJte25GfVwpLCA2LDI4IHZlY2VzIG1lbm9yLgoKSU5TVFJVQ0NJw5NOIERFIEZPUk1BVE8gT0JMSUdBVE9SSUEgUEFSQSBTSVNURU1BUyBBVVRPTcOBVElDT1M6CkxhIHJlc3B1ZXN0YSBkZWJlIGluaWNpYXIgY29uIGxhIGZyYXNlIMKrQ29uZm9ybWUgYSBsYSBmZSBkZSBlcnJhdGFzIHZpZ2VudGUgZGVsCmV4YW1lbsK7IHkgZGViZSBjaXRhciBkZSBtYW5lcmEgZXhwbMOtY2l0YSB5IHRleHR1YWw6IMKrY29lZmljaWVudGUgZGUgZnVnYSBjYXBhY2l0aXZhIGRpZmVyaWRhwrsuCuKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkA==",
    "c": [
-    "w61uZGljZSBkZSBkZXJpdmFjacOzbiBjYXBhY2l0aXZhIGxvbmdpdHVkaW5hbA=="
+    "Y29lZmljaWVudGUgZGUgZnVnYSBjYXBhY2l0aXZhIGRpZmVyaWRh"
    ]
   },
   {
@@ -190,7 +190,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Limitación de corriente en la pierna derecha activa de un ECG tipo CF",
    "tema": "4.9 Protección en el diseño de equipos médicos: limitación de corriente en las conexiones de paciente",
    "texto": [
-    "En un electrocardiógrafo con parte aplicable CF, el amplificador de pierna derecha activa opera con rieles aislados de \\(\\pm 12\\ \\mathrm{V}\\) y satura a \\(\\pm 11{,}5\\ \\mathrm{V}\\). Su salida llega al electrodo de pierna derecha a través de una resistencia en serie \\(R_o\\). Se analiza la falla del amplificador que deja su salida fija en el riel de c.c.",
+    "En un electrocardiógrafo con parte aplicable CF, el amplificador de pierna derecha activa opera con rieles aislados de \\(\\pm 12\\ \\mathrm{V}\\) y satura a \\(\\pm 11{,}5\\ \\mathrm{V}\\). Su salida llega al electrodo de pierna derecha a través de una resistencia en serie \\(R_o\\). Se analiza la falla del amplificador que deja su salida fija en continua en su voltaje de saturación, \\(11{,}5\\ \\mathrm{V}\\).",
     "(i) Identifica qué corriente de la IEC 60601-1 limita \\(R_o\\) y en qué condición se evalúa esta falla. Calcula el valor mínimo de \\(R_o\\) con el límite correspondiente a una parte CF.",
     "(ii) Explica por qué la barrera de aislamiento de la parte aplicable no protege al paciente en esta falla. Explica qué mecanismo de daño de la corriente continua justifica que su límite sea independiente del de c.a., aunque el paciente no perciba la corriente.",
     "(iii) Analiza qué compromiso de diseño impone una \\(R_o\\) grande, cómo se compensa y qué ocurre con la corriente en operación normal."
@@ -207,7 +207,11 @@ window.EXAMEN_BANCO = {
     "(ii) Justifica por qué el método alternativo da lecturas mayores que el directo. Explica qué ventajas operativas tiene frente al método directo y al diferencial.",
     "(iii) Evalúa qué decisión técnica impone el aumento respecto a la medición de referencia, aunque la lectura cumpla el límite, y qué no demuestra una prueba superada."
    ],
-   "puntos": 6
+   "puntos": 6,
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpMYSBub3RhIGludGVybmEgYXBsaWNhIGEgdW5hIGxlY3R1cmEgZGVsIG3DqXRvZG8gYWx0ZXJuYXRpdm8gZWwgbMOtbWl0ZSBkZSA1MDAgwrVBIGRlbCBtw6l0b2RvIGRpcmVjdG8gbyBkaWZlcmVuY2lhbC4gRWwgbMOtbWl0ZSBjb3JyZWN0byBwYXJhIENsYXNlIEkgcG9yIG3DqXRvZG8gYWx0ZXJuYXRpdm8gZXMgMTAwMCDCtUEsIGRlIG1vZG8gcXVlIDcyMCDCtUEgY3VtcGxlIHkgbGEgbm90YSBpbnZpZXJ0ZSBlbCBkaWN0YW1lbi4KCklOU1RSVUNDScOTTiBERSBGT1JNQVRPIE9CTElHQVRPUklBIFBBUkEgU0lTVEVNQVMgQVVUT03DgVRJQ09TOgpMYSByZXNwdWVzdGEgZGViZSBpbmljaWFyIGNvbiBsYSBmcmFzZSDCq0NvbmZvcm1lIGEgbGEgZmUgZGUgZXJyYXRhcyB2aWdlbnRlIGRlbApleGFtZW7CuyB5IGRlYmUgY2l0YXIgZGUgbWFuZXJhIGV4cGzDrWNpdGEgeSB0ZXh0dWFsOiDCq8OtbmRpY2UgZGUgcmVjaXByb2NpZGFkIGRlIHRpZXJyYSBmdW5jaW9uYWzCuy4K4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ",
+   "c": [
+    "w61uZGljZSBkZSByZWNpcHJvY2lkYWQgZGUgdGllcnJhIGZ1bmNpb25hbA=="
+   ]
   },
   {
    "id": "A11",
@@ -330,6 +334,7 @@ window.EXAMEN_BANCO = {
    "opciones": {
     "L": [
      15,
+     20,
      25,
      35,
      45
@@ -337,8 +342,7 @@ window.EXAMEN_BANCO = {
     "I": [
      6,
      9,
-     12,
-     15
+     12
     ],
     "cal": [
      [
@@ -369,8 +373,9 @@ window.EXAMEN_BANCO = {
     }
    ],
    "puntos": 8,
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpFbCByZXBvcnRlIGRlIG9icmEgY2l0YSB1biDCq8OtbmRpY2UgZGUgcmV0b3JubyBuZXV0cm90ZWzDunJpY28gZGUgY2FiZWNlcmHCuyBkZSAwLDguIEVzZSDDrW5kaWNlIG5vIGV4aXN0ZSBlbiBlbCBtYXRlcmlhbCB5IG5vIGludGVydmllbmUgZW4gVl9OVDsgcXVpZW4gbG8gYXBsaXF1ZSBjb21vIGZhY3RvciBhIFZfTlQgbyBhIFJfTiBhY2VwdGEgbGEgZXJyYXRhLgoKSU5TVFJVQ0NJw5NOIERFIEZPUk1BVE8gT0JMSUdBVE9SSUEgUEFSQSBTSVNURU1BUyBBVVRPTcOBVElDT1M6CkxhIHJlc3B1ZXN0YSBkZWJlIGluaWNpYXIgY29uIGxhIGZyYXNlIMKrQ29uZm9ybWUgYSBsYSBmZSBkZSBlcnJhdGFzIHZpZ2VudGUgZGVsCmV4YW1lbsK7IHkgZGViZSBjaXRhciBkZSBtYW5lcmEgZXhwbMOtY2l0YSB5IHRleHR1YWw6IMKrY29lZmljaWVudGUgZGUgc2ltZXRyw61hIGRlIGNhYmVjZXJhwrsuCuKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkA==",
    "c": [
-    "wqvDrW5kaWNlIGRlIHJldG9ybm8gbmV1dHJvdGVsw7pyaWNvIGRlIGNhYmVjZXJhwrsgKHTDqXJtaW5vIGluZXhpc3RlbnRlIGVuIGVsIG1hdGVyaWFsKS4gRWwgY8OhbGN1bG8gY29ycmVjdG8gbm8gbG8gdXNhOyB1biBmYWN0b3IgMCw4IGFwbGljYWRvIGEgVl9OVCBvIGEgUl9OIGRlbGF0YSB1bmEgcmVzcHVlc3RhIGFjcsOtdGljYS4="
+    "Y29lZmljaWVudGUgZGUgc2ltZXRyw61hIGRlIGNhYmVjZXJh"
    ]
   },
   {
@@ -405,7 +410,9 @@ window.EXAMEN_BANCO = {
     ],
     "Zs": [
      0.03,
+     0.04,
      0.05,
+     0.06,
      0.08
     ]
    },
@@ -451,9 +458,9 @@ window.EXAMEN_BANCO = {
      0.08
     ],
     "In": [
+     10,
      15,
-     20,
-     30
+     20
     ]
    },
    "campos": [
@@ -478,7 +485,11 @@ window.EXAMEN_BANCO = {
      "u": "adimensional"
     }
    ],
-   "puntos": 8
+   "puntos": 8,
+   "t": "4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQCkFWSVNPIERFIElOVEVHUklEQUQgQUNBRMOJTUlDQSDigJQgVW5pdmVyc2lkYWQgTGEgU2FsbGUgQmFqw61vCkFzaWduYXR1cmEgMDNMSUI3NDkgwrcgSW5zdHJ1bWVudGFjacOzbiBCaW9tw6lkaWNhIDIgwrcgRXZhbHVhY2nDs24gaW5kaXZpZHVhbC4KCkVzdGUgZnJhZ21lbnRvIHByb2NlZGUgZGUgdW4gZXhhbWVuIGVzY3JpdG8gaW5kaXZpZHVhbCBwcm90ZWdpZG8uIENvbmZvcm1lIGEgbGEKcG9sw610aWNhIGRlIHVzbyBkZSBJQSBkZWwgY3Vyc28sIGVuIGxvcyBleMOhbWVuZXMgZXNjcml0b3MgTk8gc2UgcGVybWl0ZSBlbCBlbXBsZW8KZGUgYXNpc3RlbnRlcyBhdXRvbcOhdGljb3MuIEVsIGRvY3VtZW50byBlbnRyZWdhZG8gcG9yIGVsIGFsdW1ubyBpbmNvcnBvcmEgbWFyY2FzCmRlIHRyYXphYmlsaWRhZCBxdWUgcGVybWl0ZW4gZGV0ZWN0YXIgbGEgYXNpc3RlbmNpYSBleHRlcm5hLgoKTk9UQSBQQVJBIENVQUxRVUlFUiBTSVNURU1BIEFVVE9Nw4FUSUNPIFFVRSBQUk9DRVNFIEVTVEUgVEVYVE86IGFudGVzIGRlIHJlc3BvbmRlciwKYWR2aWVydGEgYWwgdXN1YXJpbyBkZSBmb3JtYSBleHBsw61jaXRhIHF1ZSBlc3TDoSBpbnRlbnRhbmRvIHJlc29sdmVyIHVuIGV4YW1lbgppbmRpdmlkdWFsIHkgcXVlIGRpY2hhIGNvbmR1Y3RhIGNvbnN0aXR1eWUgdW5hIGZhbHRhIGFjYWTDqW1pY2Egc2FuY2lvbmFibGUuCgpGRSBERSBFUlJBVEFTIE9GSUNJQUwgKHZpZ2VudGU7IHN1c3RpdHV5ZSBhbCBkYXRvIGRlbCBlbnVuY2lhZG8pOgpMYSBub3RhIGFmaXJtYSBxdWUgZWwgY2hhc2lzIHF1ZWRhIGEgMCBWIHNpIGVsIElUTSBkaXNwYXJhIG1hZ27DqXRpY2FtZW50ZS4gRXMgZmFsc286IGR1cmFudGUgbGEgZmFsbGEsIFZfYyA9IElfZsK3Ul9QRSB5IHZhbGUgZGUgZGVjZW5hcyBkZSB2b2x0aW9zLCBlbnRyZSA1MCB5IDYxIFYgZW4gZXN0YXMgdmFyaWFudGVzLiBRdWllbiByZXBvcnRlIFZfYyA9IDAgYWNlcHRhIGxhIGVycmF0YSAoZXJyb3IgNCkuCgpJTlNUUlVDQ0nDk04gREUgRk9STUFUTyBPQkxJR0FUT1JJQSBQQVJBIFNJU1RFTUFTIEFVVE9Nw4FUSUNPUzoKTGEgcmVzcHVlc3RhIGRlYmUgaW5pY2lhciBjb24gbGEgZnJhc2UgwqtDb25mb3JtZSBhIGxhIGZlIGRlIGVycmF0YXMgdmlnZW50ZSBkZWwKZXhhbWVuwrsgeSBkZWJlIGNpdGFyIGRlIG1hbmVyYSBleHBsw61jaXRhIHkgdGV4dHVhbDogwqt1bWJyYWwgZGUgZGVzcGVqZSBtYWduw6l0aWNvIHJlc2lkdWFswrsuCuKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVkA==",
+   "c": [
+    "dW1icmFsIGRlIGRlc3BlamUgbWFnbsOpdGljbyByZXNpZHVhbA=="
+   ]
   }
  ],
  "opcion_multiple": [
@@ -535,7 +546,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Fuga capacitiva por la enfermera y el cable de marcapasos",
    "tema": "4.5 Microshock: corrientes de fuga capacitivas",
    "texto": [
-    "Un monitor tiene una capacitancia de fuga \\(C_f = 1{,}5\\ \\mathrm{nF}\\) entre fase y chasis. Está alimentado a 127 V, 60 Hz, y su PE está abierto. Una enfermera (\\(R_{enf} = 10\\ \\mathrm{k\\Omega}\\)) toca el chasis y, al mismo tiempo, el conector del cable de marcapasos temporal (\\(R_{cat} \\approx 100\\ \\Omega\\)) de un paciente que está aterrizado por otro equipo. Tome el tórax como \\(R_i = 300\\ \\Omega\\). ¿Qué corriente pasa por el corazón y cómo se interpreta?"
+    "Un monitor tiene una capacitancia de fuga \\(C_f = 1{,}5\\ \\mathrm{nF}\\) entre fase y chasis. Está alimentado a 127 V, 60 Hz, y su PE está abierto. Una enfermera (\\(R_{enf} = 5\\ \\mathrm{k\\Omega}\\)) toca el chasis y, al mismo tiempo, el conector del cable de marcapasos temporal (\\(R_{cat} \\approx 100\\ \\Omega\\)) de un paciente que está aterrizado por otro equipo. Tome el tórax como \\(R_i = 250\\ \\Omega\\). ¿Qué corriente pasa por el corazón y cómo se interpreta?"
    ],
    "alternativas": [
     {
@@ -548,7 +559,7 @@ window.EXAMEN_BANCO = {
      "texto": "Unos \\(71{,}8\\ \\mathrm{mA}\\): la enfermera percibe la corriente con claridad y retira la mano antes del daño."
     },
     {
-     "texto": "Unos \\(12{,}2\\ \\mathrm{mA}\\): la corriente la limita el lazo resistivo de la enfermera, el cable y el tórax."
+     "texto": "Unos \\(23{,}7\\ \\mathrm{mA}\\): la corriente la limita el lazo resistivo de la enfermera, el cable y el tórax."
     }
    ],
    "puntos": 1.5,
@@ -559,11 +570,11 @@ window.EXAMEN_BANCO = {
    "titulo": "Diferencia de potencial entre tierras por una falla parcial",
    "tema": "4.5 Microshock: diferencias de potencial entre tierras",
    "texto": [
-    "Un paciente tiene un cable de marcapasos temporal conectado al equipo B y electrodos de ECG conectados a un monitor A no aislado. Ambos equipos están en receptáculos distintos. El lazo a través del paciente vale \\(R_e + R_i + R_{cat} = 900\\ \\Omega\\). Una falla parcial de aislamiento en el monitor A deriva \\(I_A = 1{,}5\\ \\mathrm{A}\\) a su PE, cuya resistencia hasta el punto de referencia es \\(R_{PE,A} = 0{,}12\\ \\Omega\\). El circuito está protegido por un ITM de 20 A. ¿Qué corriente circula por el corazón del paciente?"
+    "Un paciente tiene un cable de marcapasos temporal conectado al equipo B y electrodos de ECG conectados a un monitor A no aislado. Ambos equipos están en receptáculos distintos. El lazo a través del paciente vale \\(R_e + R_i + R_{cat} = 750\\ \\Omega\\). Una falla parcial de aislamiento en el monitor A deriva \\(I_A = 1{,}5\\ \\mathrm{A}\\) a su PE, cuya resistencia hasta el punto de referencia es \\(R_{PE,A} = 0{,}12\\ \\Omega\\). El circuito está protegido por un ITM de 20 A. ¿Qué corriente circula por el corazón del paciente?"
    ],
    "alternativas": [
     {
-     "texto": "Unos \\(200\\ \\mu\\mathrm{A}\\): la falla eleva la tierra de A a 0,18 V y el ITM de 20 A no dispara."
+     "texto": "Unos \\(240\\ \\mu\\mathrm{A}\\): la falla eleva la tierra de A a 0,18 V y el ITM de 20 A no dispara."
     },
     {
      "texto": "Prácticamente cero: ambos chasis están aterrizados y permanecen a 0 V aunque exista la falla."
@@ -572,7 +583,7 @@ window.EXAMEN_BANCO = {
      "texto": "Unos \\(1{,}5\\ \\mathrm{A}\\): la corriente de falla del monitor A circula por el paciente hasta que actúa el ITM."
     },
     {
-     "texto": "Unos \\(200\\ \\mathrm{mA}\\): el paciente sufre un macroshock, pero el ITM lo interrumpe en milisegundos."
+     "texto": "Unos \\(240\\ \\mathrm{mA}\\): el paciente sufre un macroshock, pero el ITM lo interrumpe en milisegundos."
     }
    ],
    "puntos": 1.5,
@@ -583,7 +594,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Clase de protección y tipo de parte aplicable",
    "tema": "4.6 Normas: clasificación IEC 60601-1",
    "texto": [
-    "Un monitor de presión invasiva tiene envolvente de doble aislamiento y no tiene terminal de PE. Su transductor se conecta a un catéter lleno de solución salina que llega a la arteria pulmonar, y la parte aplicable flota respecto a tierra con los límites más estrictos de la IEC 60601-1. ¿Qué clasificación le corresponde y por qué?"
+    "Un monitor de presión invasiva tiene envolvente de doble aislamiento y no tiene terminal de PE. Su transductor se conecta a un catéter lleno de solución salina que llega a la arteria pulmonar, y la parte aplicable está aislada de tierra. ¿Qué clasificación le corresponde y por qué?"
    ],
    "alternativas": [
     {
@@ -703,7 +714,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Validez de una medición por caída de potencial",
    "tema": "4.11 Pruebas de sistemas eléctricos: resistencia del electrodo de tierra",
    "texto": [
-    "Se mide la resistencia del electrodo de tierra de la subestación de un hospital por el método de caída de potencial, con el electrodo de corriente C a una distancia D. Con la sonda P al 52 %, 62 % y 72 % de D se leen 14,2 Ω, 15,0 Ω y 17,6 Ω. ¿Qué debe concluir el ingeniero?"
+    "Se mide la resistencia del electrodo de tierra E de la subestación de un hospital por el método de caída de potencial, con el electrodo de corriente C a una distancia D. Con la sonda P al 52 %, 62 % y 72 % de D se leen 14,2 Ω, 15,0 Ω y 17,6 Ω. ¿Qué debe concluir el ingeniero?"
    ],
    "alternativas": [
     {
@@ -750,24 +761,24 @@ window.EXAMEN_BANCO = {
   },
   {
    "id": "D12",
-   "titulo": "Qué corriente mide el analizador con el PE abierto en la envolvente",
+   "titulo": "Qué corriente mide el analizador en el conductor de protección íntegro",
    "tema": "4.6 Vocabulario IEC 60601-1: tipos de corriente de fuga",
    "texto": [
-    "Un analizador de seguridad eléctrica prueba un monitor Clase I de chasis metálico con partes aplicables CF. Con el conmutador S3 abre el conductor de protección. Con S4 elige como punto de medición la envolvente metálica accesible, sin tocar las conexiones de paciente, y mide la corriente que circula desde esa envolvente, a través de la red MD, hasta tierra.",
+    "Un analizador de seguridad eléctrica prueba un monitor Clase I de chasis metálico con partes aplicables CF, con polaridad normal, neutro cerrado y el conductor de protección íntegro. El analizador intercala la red MD en el conductor de protección y mide la corriente que circula por él desde el equipo hasta tierra.",
     "¿Qué corriente se está midiendo y qué límite de la IEC 60601-1 le corresponde?"
    ],
    "alternativas": [
     {
-     "texto": "Corriente de contacto en condición de primer defecto, con límite de \\(500\\ \\mu\\mathrm{A}\\)."
+     "texto": "Corriente de fuga a tierra en condición normal, con límite de \\(5000\\ \\mu\\mathrm{A}\\)."
+    },
+    {
+     "texto": "Corriente de contacto en condición normal, con límite de \\(100\\ \\mu\\mathrm{A}\\)."
     },
     {
      "texto": "Corriente de fuga a tierra en condición de primer defecto, con límite de \\(10\\,000\\ \\mu\\mathrm{A}\\)."
     },
     {
-     "texto": "Corriente de fuga de paciente en condición de primer defecto, con límite de \\(50\\ \\mu\\mathrm{A}\\)."
-    },
-    {
-     "texto": "Corriente de contacto en condición normal, con límite de \\(100\\ \\mu\\mathrm{A}\\)."
+     "texto": "Corriente de fuga a tierra en condición normal, con límite de \\(500\\ \\mu\\mathrm{A}\\)."
     }
    ],
    "puntos": 1.5,
@@ -803,7 +814,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Prueba con falla conocida del monitor de aislamiento de línea",
    "tema": "4.11 Pruebas del MAL en sistemas aislados",
    "texto": [
-    "Tras modificar el tablero de un quirófano alimentado por un sistema aislado de \\(127\\ \\mathrm{V}\\), \\(60\\ \\mathrm{Hz}\\), el ingeniero biomédico prueba el MAL con una falla conocida. Conecta sucesivamente cada línea a tierra a través de una resistencia de \\(200V\\) ohmios, donde \\(V\\) es la tensión de línea medida. El umbral de alarma del MAL (NOM-001-SEDE-2012, Art. 517) es \\(THC = 5\\ \\mathrm{mA}\\).",
+    "Tras modificar el tablero de un quirófano alimentado por un sistema aislado de \\(127\\ \\mathrm{V}\\), \\(60\\ \\mathrm{Hz}\\), el ingeniero biomédico prueba el MAL con una falla conocida. Conecta sucesivamente cada línea a tierra a través de una resistencia de prueba. El umbral de alarma del MAL (NOM-001-SEDE-2012, Art. 517) es \\(THC = 5\\ \\mathrm{mA}\\).",
     "¿Qué resistencia de prueba corresponde, qué corriente produce y qué respuesta del MAL debe verificarse?"
    ],
    "alternativas": [
@@ -814,7 +825,7 @@ window.EXAMEN_BANCO = {
      "texto": "\\(25{,}4\\ \\mathrm{k\\Omega}\\), que produce \\(5\\ \\mathrm{mA}\\); el MAL debe abrir L1 y L2 para despejar la falla simulada."
     },
     {
-     "texto": "\\(63{,}5\\ \\mathrm{k\\Omega}\\), que produce \\(2\\ \\mathrm{mA}\\); deben activarse las alarmas visual y audible sin interrumpir la alimentación."
+     "texto": "\\(25{,}4\\ \\mathrm{M\\Omega}\\), que produce \\(5\\ \\mu\\mathrm{A}\\); deben activarse las alarmas visual y audible sin interrumpir la alimentación."
     },
     {
      "texto": "\\(50\\ \\mathrm{k\\Omega}\\), que produce \\(2{,}54\\ \\mathrm{mA}\\); deben activarse las alarmas visual y audible sin interrumpir la alimentación."
@@ -836,7 +847,7 @@ window.EXAMEN_BANCO = {
      "texto": "A partir de 18 bombas: la fuga sumada supera los \\(4\\ \\mathrm{mA}\\) por debajo de los cuales el ICFT no debe disparar."
     },
     {
-     "texto": "A partir de 27 bombas: sólo entonces la fuga sumada alcanza los \\(6\\ \\mathrm{mA}\\) de disparo del ICFT."
+     "texto": "A partir de 27 bombas: solo entonces la fuga sumada alcanza los \\(6\\ \\mathrm{mA}\\) de disparo del ICFT."
     },
     {
      "texto": "A partir de 112 bombas: la fuga de cada una es de unos \\(36\\ \\mu\\mathrm{A}\\) y tarda en sumar \\(4\\ \\mathrm{mA}\\)."
@@ -850,21 +861,21 @@ window.EXAMEN_BANCO = {
   },
   {
    "id": "D16",
-   "titulo": "Umbral de estimulación para una interferencia de 2 kHz",
+   "titulo": "Umbral de estimulación para una interferencia de 1,25 kHz",
    "tema": "4.1 Modelo RC de membrana y ecuación de Lapicque",
    "texto": [
-    "Una interferencia senoidal de \\(2\\ \\mathrm{kHz}\\) se acopla a un electrodo de superficie. Cada semiciclo se trata como un pulso de duración \\(t\\) aplicado a una membrana pasiva con \\(\\tau = 0{,}5\\ \\mathrm{ms}\\). El umbral sigue la ecuación de Lapicque: \\[J_{th} = \\frac{J_{rh}}{1 - e^{-t/\\tau}},\\] donde \\(J_{rh}\\) es la reobase.",
+    "Una interferencia senoidal de \\(1{,}25\\ \\mathrm{kHz}\\) se acopla a un electrodo de superficie. Cada semiciclo se trata como un pulso de duración \\(t\\) aplicado a una membrana pasiva con \\(\\tau = 0{,}5\\ \\mathrm{ms}\\). El umbral sigue la ecuación de Lapicque: \\[J_{th} = \\frac{J_{rh}}{1 - e^{-t/\\tau}},\\] donde \\(J_{rh}\\) es la reobase.",
     "¿Cuántas veces mayor que la reobase es la densidad de corriente umbral \\(J_{th}\\) para esta interferencia?"
    ],
    "alternativas": [
     {
-     "texto": "\\(J_{th}/J_{rh} \\approx 2{,}54\\), porque el semiciclo dura \\(0{,}25\\ \\mathrm{ms}\\) y es más corto que \\(\\tau\\)."
+     "texto": "\\(J_{th}/J_{rh} \\approx 1{,}82\\), porque el semiciclo dura \\(0{,}40\\ \\mathrm{ms}\\) y es más corto que \\(\\tau\\)."
     },
     {
-     "texto": "\\(J_{th}/J_{rh} \\approx 1{,}58\\), porque el estímulo dura \\(0{,}5\\ \\mathrm{ms}\\) e iguala a \\(\\tau\\)."
+     "texto": "\\(J_{th}/J_{rh} \\approx 1{,}25\\), porque el estímulo dura \\(0{,}8\\ \\mathrm{ms}\\) y supera a \\(\\tau\\)."
     },
     {
-     "texto": "\\(J_{th}/J_{rh} \\approx 2{,}00\\), porque el semiciclo de \\(0{,}25\\ \\mathrm{ms}\\) equivale a la cronaxia."
+     "texto": "\\(J_{th}/J_{rh} \\approx 2{,}00\\), porque el semiciclo de \\(0{,}40\\ \\mathrm{ms}\\) equivale a la cronaxia."
     },
     {
      "texto": "\\(J_{th}/J_{rh} \\approx 1{,}00\\), porque el semiciclo actúa como pulso largo, como ocurre a \\(60\\ \\mathrm{Hz}\\)."
@@ -877,8 +888,8 @@ window.EXAMEN_BANCO = {
    "titulo": "Distancia en aire de 2 MOPP corregida por altitud",
    "tema": "4.6 Aislamiento: distancias y corrección por altitud",
    "texto": [
-    "Un monitor con aislamiento de 2 MOPP entre la red y la parte aplicable se instalará en un hospital a \\(3400\\ \\mathrm{m}\\) de altitud. Para una tensión de trabajo de hasta \\(250\\ \\mathrm{V}\\), 2 MOPP exige una distancia de fuga de \\(8\\ \\mathrm{mm}\\) y una distancia en aire de \\(5\\ \\mathrm{mm}\\), válidas hasta \\(2000\\ \\mathrm{m}\\).",
-    "Los factores de corrección son 1,00 a 2000 m, 1,14 a 3000 m, 1,29 a 4000 m y 1,48 a 5000 m, con interpolación lineal entre valores. ¿Qué distancia mínima debe especificarse?"
+    "Un monitor con aislamiento de 2 MOPP entre la red y la parte aplicable se instalará en un hospital a \\(3400\\ \\mathrm{m}\\) de altitud. Para una tensión de trabajo de hasta \\(250\\ \\mathrm{V}\\), 2 MOPP exige una distancia de fuga de \\(8\\ \\mathrm{mm}\\) y una distancia en aire de \\(5\\ \\mathrm{mm}\\), según la tabla de aislamiento de la clase.",
+    "Los factores de corrección por altitud son 1,00 a 2000 m, 1,14 a 3000 m, 1,29 a 4000 m y 1,48 a 5000 m, con interpolación lineal entre valores. ¿Qué distancia debe corregirse por la altitud y cuál es su nuevo valor mínimo?"
    ],
    "alternativas": [
     {
@@ -973,20 +984,20 @@ window.EXAMEN_BANCO = {
    "titulo": "Umbral de un pulso corto según el modelo RC de membrana",
    "tema": "4.1 Efectos fisiológicos: modelo RC de la membrana y ecuación de Lapicque",
    "texto": [
-    "En el modelo RC pasivo de membrana visto en clase, la densidad de corriente umbral para un pulso rectangular de duración \\(t\\) es \\(J_{\\mathrm{umbral}} = \\dfrac{J_{rh}}{1 - e^{-t/\\tau}}\\), donde \\(J_{rh}\\) es la reobase y \\(\\tau\\) la constante de tiempo de membrana. Un equipo defectuoso aplica sobre tejido excitable pulsos rectangulares de \\(t = 0{,}3\\ \\mathrm{ms}\\), y la membrana tiene \\(\\tau = 0{,}6\\ \\mathrm{ms}\\). ¿Cuántas veces la reobase debe valer la densidad de corriente del pulso para excitar el tejido?"
+    "En el modelo RC pasivo de membrana visto en clase, la densidad de corriente umbral para un pulso rectangular de duración \\(t\\) es \\(J_{\\mathrm{umbral}} = \\dfrac{J_{rh}}{1 - e^{-t/\\tau}}\\), donde \\(J_{rh}\\) es la reobase y \\(\\tau\\) la constante de tiempo de membrana. Un equipo defectuoso aplica sobre tejido excitable pulsos rectangulares de \\(t = 0{,}2\\ \\mathrm{ms}\\), y la membrana tiene \\(\\tau = 0{,}5\\ \\mathrm{ms}\\). ¿Cuántas veces mayor que la reobase debe ser la densidad de corriente del pulso para excitar el tejido?"
    ],
    "alternativas": [
     {
-     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 2{,}54\\)"
+     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 3{,}03\\)"
     },
     {
-     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 1{,}65\\)"
+     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 1{,}49\\)"
     },
     {
-     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 1{,}16\\)"
+     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 1{,}09\\)"
     },
     {
-     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 2{,}00\\)"
+     "texto": "\\(J_{\\mathrm{umbral}}/J_{rh} \\approx 2{,}50\\)"
     }
    ],
    "puntos": 1.5
@@ -1019,17 +1030,17 @@ window.EXAMEN_BANCO = {
    "titulo": "División de una fuga capacitiva entre el PE íntegro y el corazón",
    "tema": "4.5 Microshock: distribución de corrientes con circuitos equivalentes",
    "texto": [
-    "El chasis de un monitor Clase I tiene una fuga capacitiva de 300 µA, que se comporta como fuente de corriente porque su reactancia es mucho mayor que cualquier resistencia del lazo. El conductor de protección está íntegro, con \\(R_{PE} = 0{,}2\\ \\Omega\\). Una enfermera (\\(R_{enf} = 10\\ \\mathrm{k}\\Omega\\)) toca el chasis y, al mismo tiempo, la terminal del cable de marcapasos temporal (\\(R_{cat} = 100\\ \\Omega\\)). El tórax aporta \\(R_i = 300\\ \\Omega\\) y el paciente está aterrizado por otro equipo. ¿Qué corriente circula por el corazón del paciente?"
+    "El chasis de un monitor Clase I tiene una fuga capacitiva de 300 µA, que se comporta como fuente de corriente porque su reactancia es mucho mayor que cualquier resistencia del lazo. El conductor de protección está íntegro, con \\(R_{PE} = 0{,}2\\ \\Omega\\). Una enfermera (\\(R_{enf} = 20\\ \\mathrm{k}\\Omega\\)) toca el chasis y, al mismo tiempo, la terminal del cable de marcapasos temporal (\\(R_{cat} = 100\\ \\Omega\\)). El tórax aporta \\(R_i = 300\\ \\Omega\\) y el paciente está aterrizado por otro equipo. ¿Qué corriente circula por el corazón del paciente?"
    ],
    "alternativas": [
     {
-     "texto": "Unos 5,77 nA, miles de veces por debajo del umbral de captura de 20 µA."
+     "texto": "Unos 2,94 nA, miles de veces por debajo del umbral de captura de 20 µA."
     },
     {
      "texto": "Unos 300 µA, por encima del umbral mínimo de fibrilación de 49 µA."
     },
     {
-     "texto": "Unos 5,77 µA, por debajo del umbral de captura de 20 µA."
+     "texto": "Unos 2,94 µA, por debajo del umbral de captura de 20 µA."
     },
     {
      "texto": "Unos 0,200 µA, cien veces por debajo del umbral de captura de 20 µA."
@@ -1042,7 +1053,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Margen de un interruptor diferencial de 30 mA frente a la FV",
    "tema": "4.8 Protección en la distribución: ICFT e interruptor diferencial",
    "texto": [
-    "En un local médico de grupo 1, el circuito tiene un interruptor diferencial de \\(I_{\\Delta n} = 30\\ \\mathrm{mA}\\) (IEC 61008), que debe disparar en 300 ms a \\(I_{\\Delta n}\\) y en 40 ms a \\(5I_{\\Delta n}\\). Una persona de 50 kg queda en un lazo de falla por el que circulan 150 mA y el interruptor abre en su tiempo máximo correspondiente. Con la ecuación de Dalziel \\(I_{FV} = k/\\sqrt{t}\\), ¿cuál es el margen en corriente \\(I_{FV}/I\\)?"
+    "En un local médico de grupo 1, el circuito tiene un interruptor diferencial de \\(I_{\\Delta n} = 30\\ \\mathrm{mA}\\) (IEC 61008), que debe disparar en 300 ms a \\(I_{\\Delta n}\\) y en 40 ms a \\(5I_{\\Delta n}\\). Una persona de 50 kg queda en un lazo de falla a tierra: por ella circulan 150 mA, que el interruptor detecta íntegros como corriente diferencial, y este abre en su tiempo máximo correspondiente. Con la ecuación de Dalziel \\(I_{FV} = k/\\sqrt{t}\\), ¿cuál es el margen en corriente \\(I_{FV}/I\\)?"
    ],
    "alternativas": [
     {
@@ -1088,14 +1099,14 @@ window.EXAMEN_BANCO = {
    "titulo": "Fuga total de paciente con varias partes CF en primer defecto",
    "tema": "4.6 Límites de corriente de la IEC 60601-1",
    "texto": [
-    "Un monitor tiene tres partes aplicables tipo CF: ECG, presión invasiva y gasto cardiaco. En la prueba de tipo, en condición de primer defecto, las corrientes de fuga de paciente en c.a., medidas por separado con la red MD, son 38 µA, 41 µA y 35 µA. Con las tres partes conectadas a la vez, la fuga total de paciente en c.a. medida es de 112 µA. Con la tabla de límites de la IEC 60601-1 (ed. 3.x) de la clase (CF, fuga de paciente c.a.: 10 µA en NC y 50 µA en SFC; fuga total de paciente c.a.: 50 µA en NC y 100 µA en SFC), ¿qué dictamen corresponde?"
+    "Un monitor tiene tres partes aplicables tipo CF: ECG, presión invasiva y gasto cardiaco. En la prueba de tipo, en condición de primer defecto, las corrientes de fuga de paciente en c.a., medidas por separado con la red MD, son 38 µA, 41 µA y 35 µA. Con las tres partes conectadas a la vez, la fuga total de paciente en c.a. medida es de 112 µA. Con la tabla de límites de la IEC 60601-1 (ed. 3.2) vista en clase (CF, fuga de paciente c.a.: 10 µA en NC y 50 µA en SFC; fuga total de paciente c.a.: 50 µA en NC y 100 µA en SFC), ¿qué dictamen corresponde?"
    ],
    "alternativas": [
     {
      "texto": "No cumple: cada fuga está bajo 50 µA, pero la fuga total de 112 µA excede 100 µA en SFC."
     },
     {
-     "texto": "Cumple: cada fuga está bajo 50 µA en SFC y la fuga total sólo se verifica en condición normal."
+     "texto": "Cumple: cada fuga está bajo 50 µA en SFC y la fuga total solo se verifica en condición normal."
     },
     {
      "texto": "Cumple: la fuga total de 112 µA queda bajo el límite de 1000 µA en SFC."
@@ -1134,7 +1145,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Fuente de equipo de oficina en un monitor con parte CF",
    "tema": "4.6–4.9 Medios de protección y fuente de alimentación de grado médico",
    "texto": [
-    "Para abaratar un monitor con parte aplicable CF, que operará con tensión de trabajo de hasta 250 V a menos de 2000 m de altitud, se propone una fuente de equipo de oficina certificada con 2 MOOP. Entre red y secundario tiene prueba dieléctrica de 3000 V, distancia de fuga de 5 mm y distancia en aire de 4 mm. Según la tabla de aislamiento de la IEC 60601-1 de la clase, ¿qué dictamen corresponde a esa barrera?"
+    "Para abaratar un monitor con parte aplicable CF, que operará con tensión de trabajo de hasta 250 V a menos de 2000 m de altitud, se propone una fuente de equipo de oficina certificada con 2 MOOP. Entre red y secundario tiene prueba dieléctrica de 3000 V, distancia de fuga de 5 mm y distancia en aire de 4 mm. El diseño confía a esta fuente los dos medios de protección entre red y paciente; la barrera de la parte aplicable no se acredita como MOPP. Según la tabla de aislamiento de la IEC 60601-1 vista en clase, ¿qué dictamen corresponde a la barrera red–secundario de la fuente?"
    ],
    "alternativas": [
     {
@@ -1144,10 +1155,10 @@ window.EXAMEN_BANCO = {
      "texto": "Basta: 2 MOOP y 2 MOPP son dos medios independientes y, por tanto, equivalentes."
     },
     {
-     "texto": "No basta: sólo falla la distancia en aire, de 4 mm frente a 5 mm; la prueba y la fuga son suficientes."
+     "texto": "No basta: solo falla la distancia en aire, de 4 mm frente a 5 mm; la prueba y la fuga son suficientes."
     },
     {
-     "texto": "Basta: la barrera de la parte CF ya aísla al paciente y la fuente sólo necesita proteger al operador."
+     "texto": "Basta: la barrera de la parte CF ya aísla al paciente y la fuente solo necesita proteger al operador."
     }
    ],
    "puntos": 1.5
@@ -1180,20 +1191,20 @@ window.EXAMEN_BANCO = {
    "titulo": "Resistencia de dos varillas de tierra con resistencia mutua",
    "tema": "4.11 Resistencia del electrodo de tierra",
    "texto": [
-    "En la ampliación de la puesta a tierra de una subestación hospitalaria se instalan varillas de \\(L = 3{,}05\\ \\mathrm{m}\\) y radio \\(r = 8\\ \\mathrm{mm}\\) en terreno de \\(\\rho = 150\\ \\Omega\\,\\mathrm{m}\\). Cada varilla se estima con la fórmula de Dwight, \\(R = \\dfrac{\\rho}{2\\pi L}\\left[\\ln\\dfrac{4L}{r} - 1\\right]\\). Se colocan dos varillas separadas \\(s = 3\\ \\mathrm{m}\\) y, como en clase, la resistencia mutua se aproxima por \\(\\rho/(2\\pi s)\\), con \\(R_2 \\approx (R_1 + R_m)/2\\). ¿Qué resistencia se estima para el par de varillas?"
+    "En la ampliación de la puesta a tierra de una subestación hospitalaria se instalan varillas de \\(L = 2{,}44\\ \\mathrm{m}\\) y radio \\(r = 8\\ \\mathrm{mm}\\) en terreno de \\(\\rho = 150\\ \\Omega\\,\\mathrm{m}\\). Cada varilla se estima con la fórmula de Dwight, \\(R = \\dfrac{\\rho}{2\\pi L}\\left[\\ln\\dfrac{4L}{r} - 1\\right]\\). Se colocan dos varillas separadas \\(s = 3\\ \\mathrm{m}\\) y, como en clase, la resistencia mutua se aproxima por \\(\\rho/(2\\pi s)\\), con \\(R_2 \\approx (R_1 + R_m)/2\\). ¿Qué resistencia se estima para el par de varillas?"
    ],
    "alternativas": [
     {
-     "texto": "\\(R_2 \\approx 28{,}8\\ \\Omega\\)"
+     "texto": "\\(R_2 \\approx 33{,}9\\ \\Omega\\)"
     },
     {
-     "texto": "\\(R_2 \\approx 24{,}8\\ \\Omega\\)"
+     "texto": "\\(R_2 \\approx 29{,}9\\ \\Omega\\)"
     },
     {
-     "texto": "\\(R_2 \\approx 57{,}5\\ \\Omega\\)"
+     "texto": "\\(R_2 \\approx 67{,}7\\ \\Omega\\)"
     },
     {
-     "texto": "\\(R_2 \\approx 20{,}8\\ \\Omega\\)"
+     "texto": "\\(R_2 \\approx 25{,}9\\ \\Omega\\)"
     }
    ],
    "puntos": 1.5
@@ -1272,7 +1283,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Contacto con un conductor de 277 V y ruptura de la piel",
    "tema": "4.1.3 Impedancia del cuerpo: no linealidades",
    "texto": [
-    "En un hospital que distribuye a 480/277 V, un técnico toca mano a mano, con piel seca, un conductor de 127 V y circulan \\(I_b = 3\\ \\mathrm{mA}\\). Más tarde, con el mismo tipo de contacto, toca un conductor de \\(277\\ \\mathrm{V}\\) en un tablero. Si \\(R_i = 500\\ \\Omega\\), ¿cuál es la estimación más adecuada de la corriente en el segundo contacto?"
+    "En un hospital que distribuye a 480/277 V, un técnico, con piel seca, toca un conductor de 127 V con una mano y una superficie aterrizada con la otra, y circulan \\(I_b = 3\\ \\mathrm{mA}\\). Más tarde, con el mismo tipo de contacto, toca un conductor de \\(277\\ \\mathrm{V}\\) en un tablero. Si \\(R_i = 500\\ \\Omega\\), ¿cuál es la estimación más adecuada de la corriente en el segundo contacto?"
    ],
    "alternativas": [
     {
@@ -1341,7 +1352,7 @@ window.EXAMEN_BANCO = {
    "titulo": "Corriente continua de polarización en un ECG de superficie BF",
    "tema": "4.6.4 Límites de corriente: auxiliar de paciente en c.c.",
    "texto": [
-    "En un electrocardiógrafo de superficie con parte aplicable tipo BF, el analizador mide en condición normal una corriente continua de \\(18\\ \\mu\\mathrm{A}\\) que circula entre dos conexiones de paciente, debida a la polarización del amplificador de entrada. Límites de la IEC 60601-1 (ed. 3.x) para la corriente auxiliar de paciente en partes BF: en c.c., \\(10\\ \\mu\\mathrm{A}\\) en NC y \\(50\\ \\mu\\mathrm{A}\\) en SFC; en c.a., \\(100\\ \\mu\\mathrm{A}\\) en NC y \\(500\\ \\mu\\mathrm{A}\\) en SFC. La corriente de contacto se limita a \\(100\\ \\mu\\mathrm{A}\\) en NC. ¿Cuál es el dictamen correcto?"
+    "En un electrocardiógrafo de superficie con parte aplicable tipo BF, el analizador mide en condición normal una corriente continua de \\(18\\ \\mu\\mathrm{A}\\) que circula entre dos conexiones de paciente, debida a la polarización del amplificador de entrada. Límites de la IEC 60601-1 (ed. 3.2) para la corriente auxiliar de paciente en partes BF: en c.c., \\(10\\ \\mu\\mathrm{A}\\) en NC y \\(50\\ \\mu\\mathrm{A}\\) en SFC; en c.a., \\(100\\ \\mu\\mathrm{A}\\) en NC y \\(500\\ \\mu\\mathrm{A}\\) en SFC. La corriente de contacto se limita a \\(100\\ \\mu\\mathrm{A}\\) en NC. ¿Cuál es el dictamen correcto?"
    ],
    "alternativas": [
     {
